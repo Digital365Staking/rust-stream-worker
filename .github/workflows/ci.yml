@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: ingest, POSTGRES_PASSWORD: ingest, POSTGRES_DB: ingest}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ingest" --health-interval 5s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://ingest:ingest@localhost/ingest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: {components: "rustfmt, clippy"}
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      # Un paquet à la fois : les deux créent le même schéma.
+      - run: cargo test --locked -p sink-postgres -- --ignored
+      - run: cargo test --locked -p ingestd -- --ignored

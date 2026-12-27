@@ -1,0 +1,18 @@
+[package]
+name = "ingestd"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+pipeline-core = { version = "0.1.0", path = "../pipeline-core" }
+sink-postgres = { version = "0.1.0", path = "../sink-postgres" }
+source-kafka = { version = "0.1.0", path = "../source-kafka" }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "signal"] }
+tokio-util = "0.7.20"
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
+
+[dev-dependencies]
+rdkafka = { version = "0.40.0", default-features = false }
+sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "runtime-tokio"] }

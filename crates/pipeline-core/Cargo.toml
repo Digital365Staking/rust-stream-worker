@@ -1,0 +1,13 @@
+[package]
+name = "pipeline-core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+thiserror = "2.0.24"
+tokio = { version = "1.55.0", features = ["time", "macros"] }
+tokio-util = "0.7.20"
+tracing = "0.1.45"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["rt", "macros", "test-util"] }

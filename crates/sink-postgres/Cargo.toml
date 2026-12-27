@@ -1,0 +1,13 @@
+[package]
+name = "sink-postgres"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pipeline-core = { version = "0.1.0", path = "../pipeline-core" }
+serde_json = "1.0.157"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "tls-rustls"] }
+tracing = "0.1.45"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["rt", "macros"] }

@@ -1,0 +1,9 @@
+[package]
+name = "source-kafka"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pipeline-core = { version = "0.1.0", path = "../pipeline-core" }
+rdkafka = { version = "0.40.0", features = ["cmake-build"] }
+tracing = "0.1.45"
